@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>原生文件拖放示例</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline';">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .drag-area {
+            margin: 30px 0;
+        }
+
+        .drag-item {
+            display: inline-block;
+            padding: 20px 30px;
+            margin: 10px;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            cursor: grab;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            user-select: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .drag-item:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .drag-item:active {
+            cursor: grabbing;
+            transform: translateY(0);
+        }
+
+        .status-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            min-height: 50px;
+        }
+
+        .status-box #drag-status {
+            font-weight: bold;
+            color: #666;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .instructions li {
+            margin: 8px 0;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📦 原生文件拖放示例</h1>
+        <p class="subtitle">演示如何从应用内拖出文件到系统（桌面、文件夹等）</p>
+
+        <div class="info-box">
+            <h3>💡 什么是原生文件拖放？</h3>
+            <p>原生文件拖放就是可以从应用内拖出文件，放到系统的其他地方，比如：</p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>拖到桌面</li>
+                <li>拖到文件夹</li>
+                <li>拖到其他应用</li>
+            </ul>
+            <p style="margin-top: 10px;">就像你在文件管理器中拖文件一样！</p>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 使用方法：</h3>
+            <ol>
+                <li>点击并按住下面的拖放元素</li>
+                <li>拖动到桌面、文件夹或其他应用</li>
+                <li>松开鼠标，文件就会被复制到目标位置</li>
+            </ol>
+        </div>
+
+        <div class="drag-area">
+            <h3>🖱️ 试试拖放这些文件：</h3>
+            <div class="drag-item" id="drag1" draggable="true">
+                📄 拖我 - 测试文件 1
+            </div>
+            <div class="drag-item" id="drag2" draggable="true">
+                📄 拖我 - 测试文件 2
+            </div>
+            <div class="drag-item" id="drag3" draggable="true">
+                📝 拖我 - Markdown 文档
+            </div>
+        </div>
+
+        <div class="status-box">
+            <div id="drag-status">等待拖放操作...</div>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ 说明：</h3>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>拖放的文件会复制到目标位置，不会移动原文件</li>
+                <li>可以拖到任何支持文件拖放的地方（桌面、文件夹、其他应用）</li>
+                <li>查看控制台可以看到拖放的日志信息</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
+
+

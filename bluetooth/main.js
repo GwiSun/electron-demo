@@ -49,7 +49,7 @@ function createWindow () {
 
   ipcMain.on('cancel-bluetooth-request', (event) => {
     if (selectBluetoothCallback) {
-      selectBluetoothCallback('')
+    selectBluetoothCallback('')
       selectBluetoothCallback = null
     }
   })

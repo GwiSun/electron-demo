@@ -10,9 +10,9 @@ async function testIt() {
       throw new Error('浏览器不支持 Web Bluetooth API');
     }
     
-    const device = await navigator.bluetooth.requestDevice({
-      acceptAllDevices: true,
-    });
+  const device = await navigator.bluetooth.requestDevice({
+    acceptAllDevices: true,
+  });
     
     // 连接成功
     console.log('成功连接到设备:', device.name, device.id);

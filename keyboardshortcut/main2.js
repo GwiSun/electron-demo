@@ -21,7 +21,7 @@ app.whenReady().then(() => {
       message: 'Hello World!',
       detail: '这个快捷键即使在应用失去焦点时也能工作！'
     })
-  })
+})
 
   if (!ret) {
     console.log('全局快捷键注册失败')
