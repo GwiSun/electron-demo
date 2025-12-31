@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>托盘菜单示例 1 - 基础托盘</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .tray-location {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📌 托盘菜单示例 1</h1>
+        <p>基础托盘图标和菜单</p>
+        
+        <div class="info">
+            <h3>说明：</h3>
+            <p>这个示例展示了如何创建基础的托盘图标和上下文菜单。</p>
+            <p><strong>功能：</strong></p>
+            <ul>
+                <li>创建托盘图标</li>
+                <li>设置上下文菜单</li>
+                <li>点击托盘图标显示/隐藏窗口</li>
+                <li>右键点击显示菜单</li>
+            </ul>
+        </div>
+
+        <div class="tray-location">
+            <h3>📍 托盘图标位置：</h3>
+            <ul>
+                <li><strong>macOS：</strong>屏幕右上角的菜单栏额外区域</li>
+                <li><strong>Windows：</strong>任务栏末尾的通知区域</li>
+                <li><strong>Linux：</strong>位置因桌面环境而异</li>
+            </ul>
+        </div>
+
+        <div class="info">
+            <h3>💡 试试看：</h3>
+            <ul>
+                <li>查看系统托盘区域，应该能看到一个红色圆形图标</li>
+                <li>点击托盘图标可以显示/隐藏窗口</li>
+                <li>右键点击托盘图标可以显示菜单</li>
+                <li>尝试使用菜单中的"隐藏窗口"和"显示窗口"功能</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+

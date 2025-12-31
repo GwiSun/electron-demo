@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>上下文菜单示例 1 - 主进程监听</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 10px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            margin: 20px 0;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖱️ 上下文菜单示例 1</h1>
+        <p>在主进程中监听 context-menu 事件</p>
+        
+        <div class="info">
+            <h3>说明：</h3>
+            <p>这个示例展示了如何在主进程中监听右键点击事件。</p>
+            <p><strong>特点：</strong></p>
+            <ul>
+                <li>使用 <code>win.webContents.on('context-menu')</code> 监听</li>
+                <li>只在可编辑元素上显示菜单</li>
+                <li>菜单包含：复制、剪切、粘贴、全选</li>
+            </ul>
+        </div>
+
+        <div class="info">
+            <h3>试试看：</h3>
+            <p>在下面的输入框和文本域中右键点击，会显示上下文菜单：</p>
+            
+            <label>输入框：</label>
+            <input type="text" placeholder="在这里输入文字，然后右键点击" />
+            
+            <label>文本域：</label>
+            <textarea placeholder="在这里输入文字，然后右键点击"></textarea>
+            
+            <p><strong>注意：</strong>在普通文本上右键不会显示菜单，只有在可编辑元素上才会显示。</p>
+        </div>
+    </div>
+</body>
+</html>
+

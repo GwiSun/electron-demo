@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>托盘菜单示例 3 - 高级托盘菜单</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #4facfe;
+            margin-bottom: 20px;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4facfe;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📌 托盘菜单示例 3</h1>
+        <p>高级托盘菜单功能</p>
+        
+        <div class="info">
+            <h3>说明：</h3>
+            <p>这个示例展示了托盘菜单的高级功能。</p>
+            <p><strong>功能：</strong></p>
+            <ul>
+                <li>动态更新菜单状态（根据窗口显示状态）</li>
+                <li>子菜单（设置选项）</li>
+                <li>复选框菜单项</li>
+                <li>双击托盘图标显示/隐藏窗口</li>
+                <li>右键点击显示菜单</li>
+            </ul>
+        </div>
+
+        <div class="info">
+            <h3>💡 试试看：</h3>
+            <ul>
+                <li>右键点击托盘图标，查看菜单</li>
+                <li>菜单中的"显示窗口"和"隐藏窗口"会根据窗口状态自动启用/禁用</li>
+                <li>尝试"设置"子菜单中的复选框选项</li>
+                <li>查看控制台可以看到选项的点击日志</li>
+                <li>双击托盘图标可以快速显示/隐藏窗口</li>
+            </ul>
+        </div>
+
+        <div class="info">
+            <h3>🔑 关键特性：</h3>
+            <ul>
+                <li><strong>动态菜单：</strong>根据窗口状态更新菜单项的启用状态</li>
+                <li><strong>子菜单：</strong>支持嵌套的菜单结构</li>
+                <li><strong>复选框：</strong>可以切换选项的状态</li>
+                <li><strong>事件处理：</strong>点击、双击、右键点击等事件</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+

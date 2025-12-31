@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>应用菜单示例 2 - 使用标准角色</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #f5576c;
+            margin-bottom: 20px;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #f5576c;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 应用菜单示例 2</h1>
+        <p>演示如何使用标准操作系统菜单角色</p>
+        
+        <div class="info">
+            <h3>说明：</h3>
+            <p>这个示例展示了如何使用 Electron 提供的标准菜单角色：</p>
+            <ul>
+                <li><code>appMenu</code> - 应用菜单（macOS）</li>
+                <li><code>fileMenu</code> - 文件菜单</li>
+                <li><code>editMenu</code> - 编辑菜单</li>
+                <li><code>viewMenu</code> - 查看菜单</li>
+                <li><code>windowMenu</code> - 窗口菜单</li>
+            </ul>
+            <p><strong>优点：</strong></p>
+            <ul>
+                <li>代码更简洁</li>
+                <li>自动包含系统标准的菜单项和快捷键</li>
+                <li>符合操作系统规范</li>
+            </ul>
+        </div>
+
+        <div class="info">
+            <h3>对比：</h3>
+            <p>相比示例 1，这个示例的代码更简洁，因为使用了标准角色，不需要手动定义每个菜单项。</p>
+        </div>
+    </div>
+</body>
+</html>
+
+

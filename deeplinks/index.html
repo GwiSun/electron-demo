@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>深度链接示例</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline';">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .link-display {
+            background: #fff;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .link-display.empty {
+            color: #999;
+            border-color: #ddd;
+            font-style: italic;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .test-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .test-link-item {
+            background: #fff;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .test-link-label {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 70px;
+        }
+
+        .test-link-url {
+            flex: 1;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+            word-break: break-all;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .copy-btn {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: #5568d3;
+        }
+
+        .copy-btn:active {
+            background: #4457c2;
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+        }
+
+        .params-list {
+            margin: 10px 0;
+        }
+
+        .param-item {
+            padding: 8px;
+            background: white;
+            margin: 5px 0;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .param-key {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .param-value {
+            color: #333;
+        }
+
+        .action-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+        }
+
+        .instructions li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 深度链接示例</h1>
+        <p class="subtitle">演示 Electron 深度链接功能</p>
+
+        <div class="section">
+            <h2>📥 接收到的链接</h2>
+            <div id="link-display" class="link-display empty">
+                等待接收深度链接...
+            </div>
+            <div id="action-display" style="margin-top: 10px;"></div>
+            <div id="params-display" class="params-list"></div>
+        </div>
+
+        <div class="section">
+            <h2>🧪 测试链接</h2>
+            <div class="instructions">
+                <h3>使用方法：</h3>
+                <ol>
+                    <li>复制下面的测试链接 URL</li>
+                    <li>打开浏览器（Chrome、Edge、Firefox 等）</li>
+                    <li>将 URL 粘贴到浏览器地址栏并按回车</li>
+                    <li>浏览器会提示是否打开应用</li>
+                    <li>选择"打开"或"允许"</li>
+                    <li>应用会接收并显示链接信息</li>
+                </ol>
+            </div>
+            <div class="test-links">
+                <div class="test-link-item">
+                    <span class="test-link-label">测试 1:</span>
+                    <span class="test-link-url" id="url-1">electron-demo://open</span>
+                    <button class="copy-btn" onclick="copyToClipboard('url-1', this)">复制</button>
+                </div>
+                <div class="test-link-item">
+                    <span class="test-link-label">测试 2:</span>
+                    <span class="test-link-url" id="url-2">electron-demo://page?page=home</span>
+                    <button class="copy-btn" onclick="copyToClipboard('url-2', this)">复制</button>
+                </div>
+                <div class="test-link-item">
+                    <span class="test-link-label">测试 3:</span>
+                    <span class="test-link-url" id="url-3">electron-demo://message?message=Hello%20World!</span>
+                    <button class="copy-btn" onclick="copyToClipboard('url-3', this)">复制</button>
+                </div>
+                <div class="test-link-item">
+                    <span class="test-link-label">测试 4:</span>
+                    <span class="test-link-url" id="url-4">electron-demo://user?id=123&name=张三</span>
+                    <button class="copy-btn" onclick="copyToClipboard('url-4', this)">复制</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>ℹ️ 说明</h2>
+            <div class="info-box">
+                <p><strong>协议名称：</strong><code>electron-demo://</code></p>
+                <p style="margin-top: 10px;">
+                    <strong>支持的 Action：</strong>
+                </p>
+                <ul style="margin-left: 20px; margin-top: 5px;">
+                    <li><code>open</code> - 打开/激活应用</li>
+                    <li><code>page</code> - 打开指定页面（需要 page 参数）</li>
+                    <li><code>message</code> - 显示消息（需要 message 参数）</li>
+                    <li>其他任意 action 都会被记录</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💡 提示</h2>
+            <div class="info-box">
+                <p>• 在 Windows 上，开发环境可以直接测试</p>
+                <p>• 在 macOS/Linux 上，需要打包后才能完全工作</p>
+                <p>• 如果应用已经在运行，打开链接会激活现有窗口</p>
+                <p>• 查看控制台可以看到详细的日志信息</p>
+                <p>• 复制 URL 后，在浏览器地址栏粘贴并按回车即可测试</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const linkDisplay = document.getElementById('link-display')
+        const actionDisplay = document.getElementById('action-display')
+        const paramsDisplay = document.getElementById('params-display')
+
+        // 复制到剪贴板函数
+        function copyToClipboard(elementId, button) {
+            const urlElement = document.getElementById(elementId)
+            const url = urlElement.textContent
+
+            // 使用现代 Clipboard API
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    // 复制成功
+                    const originalText = button.textContent
+                    button.textContent = '已复制!'
+                    button.classList.add('copied')
+                    setTimeout(() => {
+                        button.textContent = originalText
+                        button.classList.remove('copied')
+                    }, 2000)
+                }).catch(err => {
+                    console.error('复制失败:', err)
+                    alert('复制失败，请手动复制')
+                })
+            } else {
+                // 降级方案：使用传统方法
+                const textArea = document.createElement('textarea')
+                textArea.value = url
+                textArea.style.position = 'fixed'
+                textArea.style.opacity = '0'
+                document.body.appendChild(textArea)
+                textArea.select()
+                try {
+                    document.execCommand('copy')
+                    const originalText = button.textContent
+                    button.textContent = '已复制!'
+                    button.classList.add('copied')
+                    setTimeout(() => {
+                        button.textContent = originalText
+                        button.classList.remove('copied')
+                    }, 2000)
+                } catch (err) {
+                    console.error('复制失败:', err)
+                    alert('复制失败，请手动复制')
+                }
+                document.body.removeChild(textArea)
+            }
+        }
+
+        // 监听来自主进程的深度链接消息
+        window.electronAPI.onDeepLink((data) => {
+            console.log('收到深度链接数据:', data)
+
+            // 显示完整链接
+            linkDisplay.textContent = data.url
+            linkDisplay.classList.remove('empty')
+
+            // 显示 Action
+            if (data.action) {
+                actionDisplay.innerHTML = `
+                    <strong>Action:</strong> 
+                    <span class="action-badge">${data.action}</span>
+                `
+            }
+
+            // 显示参数
+            if (data.params && Object.keys(data.params).length > 0) {
+                paramsDisplay.innerHTML = '<strong>参数:</strong>'
+                Object.entries(data.params).forEach(([key, value]) => {
+                    const paramItem = document.createElement('div')
+                    paramItem.className = 'param-item'
+                    paramItem.innerHTML = `
+                        <span class="param-key">${key}:</span> 
+                        <span class="param-value">${value}</span>
+                    `
+                    paramsDisplay.appendChild(paramItem)
+                })
+            } else {
+                paramsDisplay.innerHTML = '<em>无参数</em>'
+            }
+        })
+    </script>
+</body>
+</html>
+

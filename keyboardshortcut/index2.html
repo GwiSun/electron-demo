@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+    <title>键盘快捷键示例 - 全局快捷键</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 40px;
+        line-height: 1.6;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        min-height: 100vh;
+        margin: 0;
+      }
+      .container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #fff;
+        margin-top: 0;
+      }
+      .info {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+      .shortcut {
+        background: rgba(255, 255, 255, 0.3);
+        padding: 15px;
+        border-left: 4px solid #fff;
+        margin: 15px 0;
+        font-size: 18px;
+      }
+      code {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+      }
+      .test-instruction {
+        background: rgba(255, 255, 0, 0.2);
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        border: 2px solid rgba(255, 255, 0, 0.5);
+      }
+      ul {
+        margin: 10px 0;
+        padding-left: 20px;
+      }
+      li {
+        margin: 8px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🌐 全局快捷键示例</h1>
+      
+      <div class="info">
+        <h2>什么是全局快捷键？</h2>
+        <p>全局快捷键即使在应用失去焦点时也能工作。即使你切换到其他应用，按快捷键仍然会触发功能。</p>
+      </div>
+
+      <div class="shortcut">
+        <strong>快捷键：</strong> <code>CommandOrControl+Alt+R</code><br>
+        <small>macOS: ⌘⌥R | Windows/Linux: Ctrl+Alt+R</small>
+      </div>
+
+      <div class="test-instruction">
+        <h3>🧪 测试步骤：</h3>
+        <ol>
+          <li>点击这个窗口，确保应用正在运行</li>
+          <li>切换到其他应用（比如浏览器、记事本等）</li>
+          <li>按快捷键 <code>CommandOrControl+Alt+R</code></li>
+          <li>观察：即使应用在后台，对话框仍然会弹出！</li>
+        </ol>
+      </div>
+
+      <div class="info">
+        <h3>✨ 特点：</h3>
+        <ul>
+          <li>✅ <strong>系统级</strong>：在任何地方都能触发</li>
+          <li>✅ <strong>失去焦点也能工作</strong>：应用在后台也能响应</li>
+          <li>✅ <strong>需要注册和取消注册</strong>：应用退出时会自动取消</li>
+        </ul>
+      </div>
+
+      <div class="info">
+        <h3>⚠️ 注意事项：</h3>
+        <ul>
+          <li>全局快捷键会占用系统资源，应用退出时会自动取消注册</li>
+          <li>如果快捷键已被其他应用占用，注册可能会失败</li>
+          <li>在 macOS 上，QWERTY 以外的键盘布局可能有 bug</li>
+        </ul>
+      </div>
+
+      <div class="info">
+        <p><strong>💡 提示：</strong>现在试试切换到其他应用，然后按快捷键，看看效果！</p>
+      </div>
+    </div>
+  </body>
+</html>
+

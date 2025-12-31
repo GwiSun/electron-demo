@@ -1,0 +1,24 @@
+{
+  "name": "menus",
+  "version": "1.0.0",
+  "main": "main1.js",
+  "scripts": {
+    "start": "electron .",
+    "start:1": "electron main1.js",
+    "start:2": "electron main2.js",
+    "start:3": "electron main3.js",
+    "context:1": "electron context1.js",
+    "context:2": "electron context2.js",
+    "context:3": "electron context3.js",
+    "tray:1": "electron tray1.js",
+    "tray:2": "electron tray2.js",
+    "tray:3": "electron tray3.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "electron": "^39.2.7"
+  }
+}

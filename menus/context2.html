@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>上下文菜单示例 2 - 渲染进程监听</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #f5576c;
+            margin-bottom: 20px;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #f5576c;
+        }
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 10px;
+            border: 2px solid #f5576c;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖱️ 上下文菜单示例 2</h1>
+        <p>在渲染进程中监听 contextmenu 事件，通过 IPC 调用</p>
+        
+        <div class="info">
+            <h3>说明：</h3>
+            <p>这个示例展示了如何在渲染进程中监听右键点击事件，然后通过 IPC 通知主进程显示菜单。</p>
+            <p><strong>特点：</strong></p>
+            <ul>
+                <li>在页面中使用 <code>addEventListener('contextmenu')</code> 监听</li>
+                <li>通过 IPC 发送消息到主进程</li>
+                <li>主进程收到消息后显示菜单</li>
+            </ul>
+        </div>
+
+        <div class="info">
+            <h3>试试看：</h3>
+            <p>在下面的文本域中右键点击，会显示上下文菜单：</p>
+            
+            <textarea id="editable" placeholder="在这里输入文字，然后右键点击"></textarea>
+        </div>
+    </div>
+
+    <script>
+        // 在渲染进程中监听 contextmenu 事件
+        document.addEventListener('DOMContentLoaded', () => {
+            const textarea = document.getElementById('editable')
+            textarea.addEventListener('contextmenu', (event) => {
+                event.preventDefault() // 阻止默认的上下文菜单
+                // 通过 IPC 通知主进程显示菜单
+                window.electronAPI.showContextMenu()
+            })
+        })
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>上下文菜单示例 3 - 智能菜单</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #4facfe;
+            margin-bottom: 20px;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4facfe;
+        }
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            border: 2px solid #4facfe;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        a {
+            color: #4facfe;
+            text-decoration: underline;
+            font-size: 18px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖱️ 上下文菜单示例 3</h1>
+        <p>根据不同的元素类型显示不同的菜单</p>
+        
+        <div class="info">
+            <h3>说明：</h3>
+            <p>这个示例展示了如何根据右键点击的元素类型显示不同的菜单。</p>
+            <p><strong>支持的菜单类型：</strong></p>
+            <ul>
+                <li><strong>文本菜单</strong> - 在可编辑元素上显示（复制、剪切、粘贴等）</li>
+                <li><strong>链接菜单</strong> - 在链接上显示（在新标签页打开、复制链接等）</li>
+                <li><strong>图片菜单</strong> - 在图片上显示（复制图片、保存图片等）</li>
+                <li><strong>默认菜单</strong> - 在其他地方显示</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>1. 文本菜单（可编辑元素）</h3>
+            <p>在下面的文本域中右键点击：</p>
+            <textarea placeholder="在这里输入文字，然后右键点击"></textarea>
+        </div>
+
+        <div class="section">
+            <h3>2. 链接菜单</h3>
+            <p>在下面的链接上右键点击：</p>
+            <a href="https://www.electronjs.org" target="_blank">访问 Electron 官网</a>
+        </div>
+
+        <div class="section">
+            <h3>3. 图片菜单</h3>
+            <p>在下面的图片上右键点击：</p>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%234facfe'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20'%3E示例图片%3C/text%3E%3C/svg%3E" alt="示例图片" />
+        </div>
+
+        <div class="section">
+            <h3>4. 默认菜单</h3>
+            <p>在页面的空白处右键点击，会显示默认菜单。</p>
+        </div>
+
+        <div class="info">
+            <h3>💡 提示：</h3>
+            <p>查看控制台可以看到不同菜单项的点击日志。</p>
+        </div>
+    </div>
+</body>
+</html>
+

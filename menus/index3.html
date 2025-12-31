@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>应用菜单示例 3 - 窗口特有菜单</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #4facfe;
+            margin-bottom: 20px;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4facfe;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 应用菜单示例 3</h1>
+        <p>演示如何为特定窗口设置菜单（Windows/Linux）</p>
+        
+        <div class="info">
+            <h3>说明：</h3>
+            <p>在 Windows 和 Linux 上，每个窗口都可以有自己的菜单。</p>
+            <p>这个示例展示了如何使用 <code>win.setMenu()</code> 为特定窗口设置菜单。</p>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ 注意：</h3>
+            <p>这个功能只在 <strong>Windows 和 Linux</strong> 上有效。</p>
+            <p>在 macOS 上，菜单总是显示在系统菜单栏，不能为单个窗口设置。</p>
+        </div>
+
+        <div class="info">
+            <h3>使用场景：</h3>
+            <ul>
+                <li>不同窗口需要不同的菜单</li>
+                <li>某些窗口不需要菜单（可以使用 <code>win.removeMenu()</code>）</li>
+                <li>动态改变窗口菜单</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+
+

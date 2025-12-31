@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>多线程示例</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline';">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .demo-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .demo-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .result-box {
+            background: #fff;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .result-box.empty {
+            color: #999;
+            font-style: italic;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        input[type="number"] {
+            padding: 8px;
+            border: 2px solid #667eea;
+            border-radius: 4px;
+            width: 150px;
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .status.running {
+            background: #4caf50;
+            color: white;
+        }
+
+        .status.stopped {
+            background: #999;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧵 多线程示例</h1>
+        <p class="subtitle">演示 Electron 中的 Web Workers 多线程功能</p>
+
+        <!-- 案例 1：基础计算 Worker -->
+        <div class="demo-section">
+            <h2>案例 1：耗时计算 Worker</h2>
+            <div class="info-box">
+                <p>这个 Worker 在后台执行耗时计算，不会阻塞主线程。</p>
+            </div>
+            <div>
+                <label>迭代次数：</label>
+                <input type="number" id="iterations" value="100000000" min="1000000" max="1000000000">
+            </div>
+            <div class="button-group">
+                <button id="start-calc">开始计算</button>
+                <button id="stop-calc" disabled>停止计算</button>
+            </div>
+            <div class="result-box empty" id="calc-result">等待计算结果...</div>
+        </div>
+
+        <!-- 案例 2：Node.js 功能 Worker -->
+        <div class="demo-section">
+            <h2>案例 2：使用 Node.js API 的 Worker</h2>
+            <div class="info-box">
+                <p>这个 Worker 可以使用 Node.js 的文件系统 API（需要 nodeIntegrationInWorker: true）。</p>
+            </div>
+            <div class="button-group">
+                <button id="read-file">读取当前目录文件</button>
+                <button id="list-dir">列出当前目录</button>
+            </div>
+            <div class="result-box empty" id="node-result">等待操作结果...</div>
+        </div>
+
+        <!-- 案例 3：定时任务 Worker -->
+        <div class="demo-section">
+            <h2>案例 3：定时任务 Worker</h2>
+            <div class="info-box">
+                <p>这个 Worker 在后台运行定时任务，定期发送状态更新。</p>
+            </div>
+            <div>
+                <label>间隔（毫秒）：</label>
+                <input type="number" id="timer-interval" value="1000" min="100" max="10000">
+            </div>
+            <div class="button-group">
+                <button id="start-timer">启动定时器</button>
+                <button id="stop-timer" disabled>停止定时器</button>
+            </div>
+            <div>
+                <strong>状态：</strong>
+                <span class="status stopped" id="timer-status">已停止</span>
+            </div>
+            <div class="result-box empty" id="timer-result">等待定时器更新...</div>
+        </div>
+
+        <!-- 说明 -->
+        <div class="demo-section">
+            <h2>ℹ️ 说明</h2>
+            <div class="info-box">
+                <p><strong>多线程的优势：</strong></p>
+                <ul>
+                    <li>✅ 不阻塞主线程，界面保持流畅</li>
+                    <li>✅ 可以执行耗时操作</li>
+                    <li>✅ 可以使用 Node.js API（需要配置）</li>
+                    <li>✅ 提高应用性能</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>查看控制台：</strong>打开开发者工具可以看到 Worker 的日志输出。</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
+
