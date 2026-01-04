@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>进度条示例 1 - 自动进度</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .location-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .location-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 进度条示例 1</h1>
+        <p class="subtitle">自动循环的进度条</p>
+        
+        <div class="info-box">
+            <h3>💡 说明：</h3>
+            <p>这个示例展示了如何创建一个自动循环的进度条。</p>
+            <p><strong>特点：</strong></p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>进度从 0% 增长到 100%</li>
+                <li>超过 100% 后显示不确定状态（Windows）或固定在 100%（其他系统）</li>
+                <li>然后重置并循环</li>
+            </ul>
+        </div>
+
+        <div class="location-box">
+            <h3>📍 查看进度条位置：</h3>
+            <ul>
+                <li><strong>Windows：</strong>任务栏按钮上</li>
+                <li><strong>macOS：</strong>Dock 图标上</li>
+                <li><strong>Linux（Unity）：</strong>Launcher 上</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ 提示：</h3>
+            <p>进度条会自动循环显示。查看任务栏（Windows）或 Dock（macOS）可以看到进度条的变化。</p>
+            <p>在 macOS 上，使用 Mission Control 时也会显示进度条。</p>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,77 @@
+{
+  "name": "recentdocuments",
+  "version": "1.0.0",
+  "main": "main1.js",
+  "scripts": {
+    "start": "electron .",
+    "start:1": "electron main1.js",
+    "start:2": "electron main2.js",
+    "build": "electron-builder",
+    "build:win": "cross-env ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ electron-builder --win",
+    "build:mac": "cross-env ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ electron-builder --mac",
+    "build:linux": "cross-env ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ electron-builder --linux",
+    "build:all": "cross-env ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ electron-builder --win --mac --linux",
+    "dist": "cross-env ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ electron-builder --publish=never"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Electron 最近文件功能示例",
+  "dependencies": {
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^24.9.1",
+    "cross-env": "^7.0.3"
+  },
+  "build": {
+    "appId": "com.example.recentdocuments",
+    "productName": "最近文件示例",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/**/*",
+      "!dist/**/*",
+      "!*.md",
+      "!.gitignore"
+    ],
+    "electronDownload": {
+      "cache": "./.electron-cache"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

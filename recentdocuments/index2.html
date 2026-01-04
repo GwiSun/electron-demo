@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>最近文件示例 2 - 完整功能</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid #f5576c;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        button {
+            padding: 15px 30px;
+            background: #f5576c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #e0485c;
+        }
+
+        .recent-list {
+            background: #f8f9fa;
+            border: 2px solid #f5576c;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 200px;
+        }
+
+        .recent-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #f5576c;
+            word-break: break-all;
+        }
+
+        .recent-item.empty {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 最近文件示例 2</h1>
+        <p class="subtitle">完整的最近文件管理功能</p>
+        
+        <div class="info-box">
+            <h3>💡 说明：</h3>
+            <p>这个示例展示了完整的最近文件管理功能。</p>
+            <p><strong>功能：</strong></p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>获取最近文档列表</li>
+                <li>添加文件到最近文档</li>
+                <li>清除最近文档列表</li>
+                <li>macOS 上显示在应用菜单中</li>
+            </ul>
+        </div>
+
+        <div class="button-group">
+            <button onclick="refreshRecentList()">🔄 刷新最近文档列表</button>
+            <button onclick="addTestDocument()">➕ 添加测试文档</button>
+            <button onclick="clearRecentList()">🗑️ 清除最近文档列表</button>
+        </div>
+
+        <div class="recent-list">
+            <h3>📋 最近文档列表：</h3>
+            <div id="recentList" class="recent-item empty">点击"刷新最近文档列表"查看</div>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ 提示：</h3>
+            <p>在 macOS 上，应用菜单中也有"打开最近"选项，可以访问最近文档。</p>
+            <p>点击最近文档会触发 <code>open-file</code> 事件。</p>
+        </div>
+    </div>
+
+    <script>
+        async function refreshRecentList() {
+            const documents = await window.electronAPI.getRecentDocuments()
+            const listDiv = document.getElementById('recentList')
+            
+            if (documents && documents.length > 0) {
+                listDiv.innerHTML = documents.map((doc, index) => 
+                    `<div class="recent-item">${index + 1}. ${doc}</div>`
+                ).join('')
+            } else {
+                listDiv.innerHTML = '<div class="recent-item empty">暂无最近文档</div>'
+            }
+        }
+
+        async function addTestDocument() {
+            // 添加一个测试文档（使用当前目录下的测试文件）
+            const testFiles = ['document-1.md', 'document-2.txt', 'document-3.md']
+            const randomFile = testFiles[Math.floor(Math.random() * testFiles.length)]
+            
+            // 注意：这里需要完整的文件路径
+            // 在实际应用中，应该使用实际的文件路径
+            await window.electronAPI.addRecentDocument(randomFile)
+            console.log('已添加最近文档:', randomFile)
+            
+            // 刷新列表
+            await refreshRecentList()
+        }
+
+        async function clearRecentList() {
+            await window.electronAPI.clearRecentDocuments()
+            console.log('已清除最近文档列表')
+            
+            // 刷新列表
+            await refreshRecentList()
+        }
+
+        // 页面加载时刷新列表
+        window.addEventListener('DOMContentLoaded', () => {
+            refreshRecentList()
+        })
+    </script>
+</body>
+</html>
+

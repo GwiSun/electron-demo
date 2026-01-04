@@ -1,0 +1,17 @@
+{
+  "name": "notificationsdemo",
+  "version": "1.0.0",
+  "main": "main1.js",
+  "scripts": {
+    "start": "electron .",
+    "start:1": "electron main1.js",
+    "start:2": "electron main2.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "electron": "^39.2.7"
+  }
+}

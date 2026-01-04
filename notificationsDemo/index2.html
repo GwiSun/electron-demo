@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>通知示例 2 - 渲染进程通知</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #f5576c;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        button {
+            padding: 15px 30px;
+            background: #f5576c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #e0485c;
+        }
+
+        .output {
+            background: #fff3cd;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+            border-left: 4px solid #ffc107;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔔 通知示例 2</h1>
+        <p class="subtitle">在渲染进程中使用 Web Notifications API</p>
+        
+        <div class="info-box">
+            <h3>💡 说明：</h3>
+            <p>这个示例展示了如何在渲染进程中直接使用 Web Notifications API 显示通知。</p>
+            <p><strong>特点：</strong></p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>使用标准的 Web Notifications API</li>
+                <li>不需要 IPC 通信</li>
+                <li>可以直接在页面中使用</li>
+                <li>可以监听点击事件</li>
+            </ul>
+        </div>
+
+        <div class="button-group">
+            <button onclick="showBasicNotification()">📢 基础通知</button>
+            <button onclick="showNotificationWithIcon()">🖼️ 带图标通知</button>
+            <button onclick="showNotificationWithClick()">👆 可点击通知</button>
+        </div>
+
+        <div class="output" id="output">
+            <strong>输出：</strong>等待通知点击...
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ 提示：</h3>
+            <p>点击上面的按钮会显示不同类型的通知。点击通知后，输出区域会显示相应的消息。</p>
+        </div>
+    </div>
+
+    <script>
+        // 请求通知权限
+        if ('Notification' in window) {
+            Notification.requestPermission().then(permission => {
+                console.log('通知权限:', permission)
+            })
+        }
+
+        function showBasicNotification() {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('基础通知', {
+                    body: '这是使用 Web Notifications API 创建的通知'
+                })
+            } else {
+                alert('请先允许通知权限')
+            }
+        }
+
+        function showNotificationWithIcon() {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('带图标通知', {
+                    body: '这个通知可以显示图标',
+                    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="30" fill="%23f5576c"/><text x="32" y="40" text-anchor="middle" fill="white" font-size="32">🔔</text></svg>'
+                })
+            } else {
+                alert('请先允许通知权限')
+            }
+        }
+
+        function showNotificationWithClick() {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                const notification = new Notification('可点击通知', {
+                    body: '点击这个通知试试！',
+                    tag: 'clickable-notification'
+                })
+                
+                notification.onclick = () => {
+                    document.getElementById('output').innerHTML = 
+                        '<strong>输出：</strong>通知被点击了！时间：' + new Date().toLocaleTimeString()
+                    console.log('通知被点击了')
+                }
+            } else {
+                alert('请先允许通知权限')
+            }
+        }
+    </script>
+</body>
+</html>
+
