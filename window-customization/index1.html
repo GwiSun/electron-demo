@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>自定义窗口 - 无边框窗口示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .description {
+      font-size: 18px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 600px;
+      margin: 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .info-box h3 {
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .info-box p {
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .info-box ul {
+      margin-left: 20px;
+      margin-top: 10px;
+      line-height: 2;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      border-left: 4px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .note strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🪟 无边框窗口示例</h1>
+    <div class="description">
+      <p>这是一个无边框窗口，没有系统默认的标题栏和边框。</p>
+    </div>
+
+    <div class="info-box">
+      <h3>💡 什么是无边框窗口？</h3>
+      <p>无边框窗口（Frameless Window）是指没有系统默认窗口框架的窗口，包括：</p>
+      <ul>
+        <li>没有标题栏</li>
+        <li>没有窗口边框</li>
+        <li>没有系统控制按钮（最小化、最大化、关闭）</li>
+        <li>完全由应用控制窗口的外观和行为</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <strong>⚠️ 注意事项：</strong>
+      <p>无边框窗口需要自己实现窗口控制功能（最小化、最大化、关闭）。</p>
+      <p>需要自己实现窗口拖拽功能（使用 app-region CSS 属性）。</p>
+      <p>适合需要完全自定义窗口外观的应用。</p>
+    </div>
+  </div>
+</body>
+</html>

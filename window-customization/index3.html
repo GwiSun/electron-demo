@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>自定义窗口 - 窗口交互示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* 标题栏 */
+    .title-bar {
+      height: 40px;
+      background: #2c3e50;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      -webkit-app-region: drag;
+      user-select: none;
+    }
+
+    .title-bar-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* 主内容区域 */
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    h1 {
+      color: white;
+      font-size: 28px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .description {
+      color: rgba(255, 255, 255, 0.9);
+      text-align: center;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    /* 可拖拽区域 */
+    .draggable-area {
+      flex: 1;
+      background: rgba(76, 175, 80, 0.3);
+      border: 3px dashed #4CAF50;
+      border-radius: 12px;
+      padding: 40px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-app-region: drag;
+      transition: all 0.3s;
+    }
+
+    .draggable-area:hover {
+      background: rgba(76, 175, 80, 0.4);
+      border-color: #66BB6A;
+    }
+
+    .draggable-area-content {
+      text-align: center;
+      color: white;
+    }
+
+    .draggable-area-content h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .draggable-area-content p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    /* 不可拖拽区域 */
+    .non-draggable-area {
+      background: rgba(244, 67, 54, 0.3);
+      border: 3px dashed #F44336;
+      border-radius: 12px;
+      padding: 30px;
+      -webkit-app-region: no-drag;
+      transition: all 0.3s;
+    }
+
+    .non-draggable-area:hover {
+      background: rgba(244, 67, 54, 0.4);
+      border-color: #EF5350;
+    }
+
+    .non-draggable-area h3 {
+      color: white;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .non-draggable-area p {
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* 信息提示 */
+    .info-text {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      color: #666;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <!-- 标题栏 -->
+  <div class="title-bar">
+    <div class="title-bar-title">窗口交互示例</div>
+  </div>
+
+  <!-- 主内容 -->
+  <div class="container">
+    <h1>🖱️ 窗口交互示例</h1>
+    <div class="description">
+      <p>演示如何使用 app-region CSS 属性定义窗口的拖拽区域。</p>
+    </div>
+
+    <!-- 可拖拽区域 -->
+    <div class="draggable-area" id="draggableArea">
+      <div class="draggable-area-content">
+        <h2>✅ 可拖拽区域</h2>
+        <p>这个区域可以拖拽窗口</p>
+        <p style="margin-top: 10px; font-size: 14px; opacity: 0.8;">
+          CSS: -webkit-app-region: drag;
+        </p>
+      </div>
+    </div>
+
+    <!-- 不可拖拽区域 -->
+    <div class="non-draggable-area" id="nonDraggableArea">
+      <h3>❌ 不可拖拽区域</h3>
+      <p>这个区域不能拖拽窗口，可以正常交互（如点击按钮、输入文本等）</p>
+      <p>CSS: -webkit-app-region: no-drag;</p>
+      <div class="button-group">
+        <button class="btn">按钮 1</button>
+        <button class="btn">按钮 2</button>
+        <button class="btn">按钮 3</button>
+      </div>
+    </div>
+
+    <!-- 信息提示 -->
+    <div class="info-text" id="infoText">
+      💡 将鼠标移到不同区域查看拖拽行为
+    </div>
+  </div>
+
+  <script src="renderer3.js"></script>
+</body>
+</html>

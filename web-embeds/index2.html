@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>Web 嵌入 - WebView 示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .warning {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 4px;
+      padding: 15px;
+      margin-bottom: 20px;
+      color: #856404;
+    }
+
+    .warning h3 {
+      margin-bottom: 10px;
+      color: #856404;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .controls input {
+      flex: 1;
+      min-width: 300px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .controls button {
+      padding: 10px 20px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .controls button:hover {
+      background: #357abd;
+    }
+
+    .webview-container {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+      height: 600px;
+      position: relative;
+    }
+
+    .webview-header {
+      background: #4a90e2;
+      color: white;
+      padding: 10px 15px;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    webview {
+      width: 100%;
+      height: calc(100% - 45px);
+      display: block;
+    }
+
+    .info {
+      background: #e7f3ff;
+      border: 1px solid #4a90e2;
+      border-radius: 4px;
+      padding: 15px;
+      margin-top: 20px;
+      color: #004085;
+    }
+
+    .info h3 {
+      margin-bottom: 10px;
+      color: #004085;
+    }
+
+    .info ul {
+      margin-left: 20px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌐 WebView 嵌入示例</h1>
+    <div class="description">
+      <p><strong>WebView</strong> 是一个自定义元素，仅在 Electron 内工作。它们以 "进程外 iframe" 实现，提供更多的控制能力。</p>
+    </div>
+
+    <div class="warning">
+      <h3>⚠️ 重要提示</h3>
+      <p><strong>Electron 官方不推荐使用 WebView</strong>，因为该标签正在经历重大的架构变化，可能影响应用的稳定性。</p>
+      <p>建议使用 <code>iframe</code> 或 <code>WebContentsView</code> 作为替代方案。</p>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="urlInput" placeholder="输入 URL (例如: https://www.electronjs.org)" value="https://www.electronjs.org">
+      <button onclick="loadURL()">加载</button>
+      <button onclick="goBack()">后退</button>
+      <button onclick="goForward()">前进</button>
+      <button onclick="reload()">刷新</button>
+    </div>
+
+    <div class="webview-container">
+      <div class="webview-header">
+        <span>WebView 内容</span>
+        <span class="status" id="status">就绪</span>
+      </div>
+      <webview 
+        id="webview"
+        src="https://www.electronjs.org"
+        allowpopups
+        style="width: 100%; height: calc(100% - 45px);">
+      </webview>
+    </div>
+
+    <div class="info">
+      <h3>📝 WebView 特性</h3>
+      <ul>
+        <li>所有通信都是异步使用 IPC 进行的</li>
+        <li>提供类似 <code>webContents</code> 的自定义方法和事件</li>
+        <li>可以监听加载、导航、标题变化等事件</li>
+        <li>可以执行 JavaScript 代码</li>
+        <li>可以注入 CSS 样式</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const webview = document.getElementById('webview')
+    const urlInput = document.getElementById('urlInput')
+    const status = document.getElementById('status')
+
+    // 监听 webview 事件
+    webview.addEventListener('did-start-loading', () => {
+      status.textContent = '加载中...'
+    })
+
+    webview.addEventListener('did-stop-loading', () => {
+      status.textContent = '加载完成'
+    })
+
+    webview.addEventListener('did-fail-load', (event) => {
+      status.textContent = `加载失败: ${event.errorDescription}`
+    })
+
+    webview.addEventListener('page-title-updated', (event) => {
+      status.textContent = event.title || '就绪'
+    })
+
+    webview.addEventListener('did-navigate', (event) => {
+      urlInput.value = event.url
+    })
+
+    // 控制函数
+    function loadURL() {
+      const url = urlInput.value.trim()
+      if (url) {
+        // 确保 URL 有协议
+        const fullUrl = url.startsWith('http://') || url.startsWith('https://') 
+          ? url 
+          : 'https://' + url
+        webview.src = fullUrl
+        status.textContent = '加载中...'
+      }
+    }
+
+    function goBack() {
+      if (webview.canGoBack()) {
+        webview.goBack()
+      }
+    }
+
+    function goForward() {
+      if (webview.canGoForward()) {
+        webview.goForward()
+      }
+    }
+
+    function reload() {
+      webview.reload()
+    }
+
+    // 回车键加载
+    urlInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        loadURL()
+      }
+    })
+  </script>
+</body>
+</html>

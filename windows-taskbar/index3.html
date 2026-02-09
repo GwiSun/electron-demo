@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>任务栏自定义 - 图标叠加示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .description {
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #4a90e2;
+      padding: 20px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+    }
+
+    .info-box h3 {
+      color: #004085;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .info-box p {
+      color: #004085;
+      line-height: 1.6;
+    }
+
+    .status-controls {
+      margin-bottom: 30px;
+    }
+
+    .status-controls h3 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .status-btn {
+      padding: 20px;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      background: #f8f9fa;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      opacity: 0.6;
+    }
+
+    .status-btn:hover {
+      border-color: #4a90e2;
+      background: #e7f3ff;
+    }
+
+    .status-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .status-label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .current-status {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .current-status h3 {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .current-status-value {
+      font-size: 24px;
+      font-weight: 600;
+      color: #4a90e2;
+    }
+
+    .clear-btn {
+      width: 100%;
+      padding: 12px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .clear-btn:hover {
+      background: #c82333;
+    }
+
+    .instruction {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 4px;
+      padding: 15px;
+      margin-top: 20px;
+      color: #856404;
+    }
+
+    .instruction h4 {
+      color: #856404;
+      margin-bottom: 8px;
+    }
+
+    .instruction p {
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔔 图标叠加示例</h1>
+    <div class="description">
+      <p>图标叠加是在任务栏按钮上显示的小型叠加层，用于显示应用程序的状态。</p>
+    </div>
+
+    <div class="info-box">
+      <h3>💡 什么是图标叠加？</h3>
+      <p>图标叠加用于显示重要的、长期的状态或通知，如网络状态、消息状态或新邮件。不应该用于显示不断变化的叠加或动画。</p>
+    </div>
+
+    <div class="current-status">
+      <h3>当前状态</h3>
+      <div class="current-status-value" id="currentStatus">在线</div>
+    </div>
+
+    <div class="status-controls">
+      <h3>选择状态</h3>
+      <div class="button-grid">
+        <div class="status-btn" data-status="online" data-description="在线">
+          <div class="status-icon">🟢</div>
+          <div class="status-label">在线</div>
+        </div>
+        <div class="status-btn" data-status="offline" data-description="离线">
+          <div class="status-icon">🔴</div>
+          <div class="status-label">离线</div>
+        </div>
+        <div class="status-btn" data-status="busy" data-description="忙碌">
+          <div class="status-icon">🟡</div>
+          <div class="status-label">忙碌</div>
+        </div>
+        <div class="status-btn" data-status="away" data-description="离开">
+          <div class="status-icon">🟠</div>
+          <div class="status-label">离开</div>
+        </div>
+      </div>
+      <button class="clear-btn" id="clearBtn">清除叠加图标</button>
+    </div>
+
+    <div class="instruction">
+      <h4>📝 如何查看图标叠加？</h4>
+      <p>在 Windows 任务栏找到本应用的图标，你会看到图标上有一个小的叠加层，表示当前的状态。点击上面的按钮可以切换不同的状态。</p>
+      <div style="margin-top: 15px; padding: 10px; background: #fff; border-radius: 4px;">
+        <strong>💡 图标说明：</strong>
+        <ul style="margin-top: 8px; margin-left: 20px; line-height: 1.8;">
+          <li>可以为不同状态创建不同的图标文件：</li>
+          <li style="margin-left: 20px;">- overlay-icon-online.png（在线）</li>
+          <li style="margin-left: 20px;">- overlay-icon-offline.png（离线）</li>
+          <li style="margin-left: 20px;">- overlay-icon-busy.png（忙碌）</li>
+          <li style="margin-left: 20px;">- overlay-icon-away.png（离开）</li>
+          <li>如果状态特定图标不存在，将使用默认的 overlay-icon.png</li>
+          <li>叠加图标显示在任务栏图标的右下角</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer3.js"></script>
+</body>
+</html>

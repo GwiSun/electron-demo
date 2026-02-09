@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>自定义窗口 - 自定义标题栏示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: white;
+      overflow: hidden;
+    }
+
+    /* 自定义标题栏 */
+    .title-bar {
+      height: 40px;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      -webkit-app-region: drag; /* 可拖拽区域 */
+      user-select: none;
+    }
+
+    .title-bar-title {
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .title-bar-controls {
+      display: flex;
+      gap: 8px;
+      -webkit-app-region: no-drag; /* 按钮区域不可拖拽 */
+    }
+
+    .title-bar-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+
+    .title-bar-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .title-bar-btn.close:hover {
+      background: #e74c3c;
+    }
+
+    /* 主内容区域 */
+    .container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .content {
+      text-align: center;
+      max-width: 700px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .description {
+      font-size: 16px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-align: left;
+    }
+
+    .info-box h3 {
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .info-box p {
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .info-box ul {
+      margin-left: 20px;
+      margin-top: 10px;
+      line-height: 2;
+    }
+
+    .code-example {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 15px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- 自定义标题栏 -->
+  <div class="title-bar">
+    <div class="title-bar-title">自定义标题栏示例</div>
+    <div class="title-bar-controls">
+      <button class="title-bar-btn" id="minimizeBtn" title="最小化">🗕</button>
+      <button class="title-bar-btn" id="maximizeBtn" title="最大化">🗖</button>
+      <button class="title-bar-btn close" id="closeBtn" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <!-- 主内容 -->
+  <div class="container">
+    <div class="content">
+      <h1>🎨 自定义标题栏示例</h1>
+      <div class="description">
+        <p>这是一个带有自定义标题栏的无边框窗口。</p>
+        <p>标题栏可以拖拽窗口，并包含窗口控制按钮。</p>
+      </div>
+
+      <div class="info-box">
+        <h3>💡 实现要点</h3>
+        <p><strong>1. 无边框窗口</strong></p>
+        <div class="code-example">
+          frame: false
+        </div>
+
+        <p style="margin-top: 20px;"><strong>2. 可拖拽区域</strong></p>
+        <div class="code-example">
+          -webkit-app-region: drag;
+        </div>
+
+        <p style="margin-top: 20px;"><strong>3. 不可拖拽区域（按钮）</strong></p>
+        <div class="code-example">
+          -webkit-app-region: no-drag;
+        </div>
+
+        <p style="margin-top: 20px;"><strong>4. 窗口控制</strong></p>
+        <ul>
+          <li>最小化：window.minimize()</li>
+          <li>最大化/还原：window.maximize() / window.unmaximize()</li>
+          <li>关闭：window.close()</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer2.js"></script>
+</body>
+</html>

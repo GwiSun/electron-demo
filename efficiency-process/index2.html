@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>效率进程 - CPU 密集型任务示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .description {
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #4a90e2;
+      padding: 20px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+    }
+
+    .info-box h3 {
+      color: #004085;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .info-box p {
+      color: #004085;
+      line-height: 1.6;
+    }
+
+    .task-controls {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .control-group {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .control-group label {
+      font-weight: 600;
+      color: #333;
+      min-width: 100px;
+    }
+
+    .control-group select,
+    .control-group input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 10px 30px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      background: #4a90e2;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #357abd;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .status-label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .status-value {
+      padding: 5px 15px;
+      border-radius: 4px;
+      font-weight: 600;
+      background: #dc3545;
+      color: white;
+    }
+
+    .status-value.running {
+      background: #4CAF50;
+    }
+
+    .progress-container {
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 30px;
+      background: #e9ecef;
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4a90e2, #357abd);
+      width: 0%;
+      transition: width 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .log-area {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 4px;
+      height: 300px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+
+    .log-entry {
+      margin-bottom: 8px;
+      line-height: 1.6;
+      padding: 5px;
+      border-radius: 3px;
+    }
+
+    .log-entry.info {
+      background: rgba(52, 152, 219, 0.2);
+    }
+
+    .log-entry.success {
+      background: rgba(46, 204, 113, 0.2);
+    }
+
+    .log-entry.warning {
+      background: rgba(241, 196, 15, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ 效率进程 - CPU 密集型任务示例</h1>
+    <div class="description">
+      <p>本示例演示了如何使用效率进程处理 CPU 密集型任务，这些任务不会阻塞主进程，窗口仍然可以正常响应。</p>
+    </div>
+
+    <div class="info-box">
+      <h3>💡 为什么使用效率进程？</h3>
+      <p>CPU 密集型任务（如大量计算、数据处理）如果在主进程中执行会阻塞主进程，导致窗口无法响应。使用效率进程可以在独立进程中执行这些任务，主进程和窗口保持响应。</p>
+    </div>
+
+    <div class="status-bar">
+      <span class="status-label">效率进程状态:</span>
+      <span class="status-value" id="statusText">启动中...</span>
+    </div>
+
+    <div class="task-controls">
+      <div class="control-group">
+        <label>任务类型:</label>
+        <select id="taskSelect">
+          <option value="">请选择任务</option>
+          <option value="fibonacci">斐波那契数列（计算第 N 项）</option>
+          <option value="prime">查找质数（查找 1 到 N 的所有质数）</option>
+          <option value="sum">大数求和（计算 1 到 N 的和）</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>数值:</label>
+        <input type="number" id="valueInput" value="1000" min="1" max="1000000">
+      </div>
+      <div class="control-group">
+        <button class="btn" id="startBtn">开始任务</button>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="progressBar">0%</div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom: 15px; color: #333; font-size: 18px;">📝 任务日志</h3>
+      <div class="log-area" id="logArea"></div>
+    </div>
+  </div>
+
+  <script src="renderer2.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>自定义窗口 - 综合示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: white;
+      overflow: hidden;
+    }
+
+    /* 自定义标题栏 */
+    .title-bar {
+      height: 50px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      -webkit-app-region: drag;
+      user-select: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .title-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .title-bar-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .title-bar-title {
+      font-size: 15px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .title-bar-controls {
+      display: flex;
+      gap: 8px;
+      -webkit-app-region: no-drag;
+    }
+
+    .title-bar-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    .title-bar-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
+    }
+
+    .title-bar-btn.close:hover {
+      background: #e74c3c;
+    }
+
+    /* 主内容区域 */
+    .container {
+      flex: 1;
+      display: flex;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .description {
+      font-size: 16px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      margin-top: 30px;
+    }
+
+    .info-box h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .info-box ul {
+      margin-left: 20px;
+      line-height: 2;
+    }
+
+    .code-example {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- 自定义标题栏 -->
+  <div class="title-bar">
+    <div class="title-bar-left">
+      <div class="title-bar-icon">🪟</div>
+      <div class="title-bar-title">自定义窗口 - 综合示例</div>
+    </div>
+    <div class="title-bar-controls">
+      <button class="title-bar-btn" id="minimizeBtn" title="最小化">🗕</button>
+      <button class="title-bar-btn" id="maximizeBtn" title="最大化">🗖</button>
+      <button class="title-bar-btn close" id="closeBtn" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <!-- 主内容 -->
+  <div class="container">
+    <div class="content">
+      <h1>🎨 自定义窗口综合示例</h1>
+      <div class="description">
+        <p>本示例展示了完整的自定义窗口实现，包括无边框窗口、自定义标题栏和窗口交互功能。</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>🪟 无边框窗口</h3>
+          <p>使用 <code>frame: false</code> 创建无边框窗口，完全自定义窗口外观。</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>🎨 自定义标题栏</h3>
+          <p>实现自己的标题栏，包含窗口图标、标题和控制按钮。</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>🖱️ 窗口拖拽</h3>
+          <p>使用 <code>app-region: drag</code> 定义可拖拽区域。</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>⚙️ 窗口控制</h3>
+          <p>实现最小化、最大化、关闭等窗口控制功能。</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>💡 实现要点</h3>
+        <ul>
+          <li><strong>无边框窗口：</strong> <code>frame: false</code></li>
+          <li><strong>透明窗口（可选）：</strong> <code>transparent: true</code></li>
+          <li><strong>可拖拽区域：</strong> <code>-webkit-app-region: drag</code></li>
+          <li><strong>不可拖拽区域：</strong> <code>-webkit-app-region: no-drag</code></li>
+          <li><strong>窗口控制：</strong> 通过 IPC 调用主进程的窗口方法</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer4.js"></script>
+</body>
+</html>

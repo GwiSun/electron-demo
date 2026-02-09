@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>任务栏自定义 - 综合示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .description {
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .feature-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+      border-left: 4px solid #4a90e2;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .feature-card h3 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .feature-card p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .feature-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: #4a90e2;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #357abd;
+    }
+
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c82333;
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+
+    .log-container {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 4px;
+      height: 200px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+
+    .log-entry {
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 任务栏自定义 - 综合示例</h1>
+    <div class="description">
+      <p>本示例展示了所有 Windows 任务栏自定义功能：JumpList、缩略图工具栏、图标叠加和闪烁框。</p>
+    </div>
+
+    <div class="info-box" style="margin-bottom: 30px;">
+      <h3>💡 综合示例说明</h3>
+      <p>本示例同时展示了所有 Windows 任务栏自定义功能。每个功能都可以独立使用，也可以组合使用。</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>📋 JumpList</h3>
+        <p>右键点击任务栏图标查看自定义任务列表</p>
+        <div style="margin-top: 10px; padding: 10px; background: #e7f3ff; border-radius: 4px; font-size: 12px; color: #004085;">
+          💡 提示：右键点击任务栏图标可以看到任务列表
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3>🎛️ 缩略图工具栏</h3>
+        <p>将鼠标悬停在任务栏图标上查看工具栏按钮</p>
+        <div style="margin-top: 10px; padding: 10px; background: #e7f3ff; border-radius: 4px; font-size: 12px; color: #004085;">
+          💡 提示：悬停任务栏图标可以看到播放/暂停按钮
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3>🔔 图标叠加</h3>
+        <p>在任务栏图标上显示状态叠加层</p>
+        <div class="feature-controls">
+          <button class="btn btn-primary overlay-btn" data-status="online" data-description="在线">在线</button>
+          <button class="btn btn-primary overlay-btn" data-status="offline" data-description="离线">离线</button>
+          <button class="btn btn-primary overlay-btn" data-status="busy" data-description="忙碌">忙碌</button>
+          <button class="btn btn-primary overlay-btn" data-status="away" data-description="离开">离开</button>
+          <button class="btn btn-danger" id="clearOverlay">清除</button>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3>💫 闪烁框</h3>
+        <p>让任务栏按钮闪烁以吸引注意</p>
+        <div class="feature-controls">
+          <button class="btn btn-primary" id="startFlash">开始闪烁</button>
+          <button class="btn btn-secondary" id="stopFlash">停止闪烁</button>
+        </div>
+        <div style="margin-top: 10px; padding: 10px; background: #fff3cd; border-radius: 4px; font-size: 12px; color: #856404;">
+          ⚠️ 提示：最小化窗口后点击"开始闪烁"查看效果
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+      <h3 style="margin-bottom: 15px; color: #333; font-size: 18px;">📝 操作日志</h3>
+      <div class="log-container" id="logArea"></div>
+    </div>
+  </div>
+
+  <script src="renderer5.js"></script>
+</body>
+</html>

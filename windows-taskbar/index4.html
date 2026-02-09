@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>任务栏自定义 - 闪烁框示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .description {
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #4a90e2;
+      padding: 20px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .info-box h3 {
+      color: #004085;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .info-box p {
+      color: #004085;
+      line-height: 1.6;
+    }
+
+    .status-display {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .status-label {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .status-value {
+      font-size: 32px;
+      font-weight: 600;
+      color: #666;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .control-btn {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .control-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .start-btn {
+      background: #4a90e2;
+      color: white;
+    }
+
+    .start-btn:hover:not(:disabled) {
+      background: #357abd;
+    }
+
+    .stop-btn {
+      background: #dc3545;
+      color: white;
+    }
+
+    .stop-btn:hover:not(:disabled) {
+      background: #c82333;
+    }
+
+    .instruction {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 4px;
+      padding: 15px;
+      margin-top: 20px;
+      color: #856404;
+      text-align: left;
+    }
+
+    .instruction h4 {
+      color: #856404;
+      margin-bottom: 8px;
+    }
+
+    .instruction p {
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💫 闪烁框示例</h1>
+    <div class="description">
+      <p>闪烁框功能可以让任务栏按钮闪烁，以吸引用户的注意力，类似于 macOS 上的 Dock 弹跳图标。</p>
+    </div>
+
+    <div class="info-box">
+      <h3>💡 什么是闪烁框？</h3>
+      <p>闪烁框用于通知用户窗口需要注意，但该窗口当前没有键盘焦点。通常用于显示新消息、通知或其他需要用户注意的事件。</p>
+    </div>
+
+    <div class="status-display">
+      <div class="status-label">当前状态</div>
+      <div class="status-value" id="statusText">已停止</div>
+    </div>
+
+    <div class="button-group">
+      <button class="control-btn start-btn" id="startBtn">开始闪烁</button>
+      <button class="control-btn stop-btn" id="stopBtn">停止闪烁</button>
+    </div>
+
+    <div class="instruction">
+      <h4>📝 如何使用？</h4>
+      <p>点击"开始闪烁"按钮，然后最小化窗口或切换到其他窗口。你会看到任务栏上的应用图标开始闪烁，提醒你有需要注意的内容。点击"停止闪烁"或激活窗口可以停止闪烁。</p>
+    </div>
+  </div>
+
+  <script src="renderer4.js"></script>
+</body>
+</html>

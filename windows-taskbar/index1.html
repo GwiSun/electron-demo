@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>任务栏自定义 - JumpList 示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .description {
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #4a90e2;
+      padding: 20px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+    }
+
+    .info-box h3 {
+      color: #004085;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .info-box p {
+      color: #004085;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .info-box ul {
+      margin-left: 20px;
+      color: #004085;
+      line-height: 1.8;
+    }
+
+    .task-list {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .task-list h3 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .task-item {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border-left: 3px solid #4a90e2;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .task-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .task-title {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .task-desc {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .instruction {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 4px;
+      padding: 15px;
+      margin-top: 20px;
+      color: #856404;
+    }
+
+    .instruction h4 {
+      color: #856404;
+      margin-bottom: 8px;
+    }
+
+    .instruction ol {
+      margin-left: 20px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📋 JumpList（弹出列表）示例</h1>
+    <div class="description">
+      <p>JumpList 是 Windows 任务栏的一个功能，允许用户在右键点击任务栏图标时看到自定义的任务列表。</p>
+    </div>
+
+    <div class="info-box">
+      <h3>💡 什么是 JumpList？</h3>
+      <p>JumpList 是 Windows 任务栏的上下文菜单，可以显示应用程序的常用任务。这些任务应该：</p>
+      <ul>
+        <li>与上下文无关（不需要程序运行就能工作）</li>
+        <li>是用户最常用的操作</li>
+        <li>保持静态（不经常变化）</li>
+        <li>不是广告或推广内容</li>
+      </ul>
+    </div>
+
+    <div class="task-list">
+      <h3>已设置的任务：</h3>
+      <div class="task-item">
+        <div class="task-title">新建窗口</div>
+        <div class="task-desc">创建一个新窗口</div>
+      </div>
+      <div class="task-item">
+        <div class="task-title">帮助</div>
+        <div class="task-desc">显示帮助信息</div>
+      </div>
+      <div class="task-item">
+        <div class="task-title">设置</div>
+        <div class="task-desc">打开设置窗口</div>
+      </div>
+    </div>
+
+    <div class="instruction">
+      <h4>📝 如何查看 JumpList？</h4>
+      <ol>
+        <li>在 Windows 任务栏找到本应用的图标</li>
+        <li><strong>右键点击</strong>任务栏图标（不是左键）</li>
+        <li>你会看到上面列出的三个任务</li>
+        <li>点击任意任务可以执行相应的操作</li>
+      </ol>
+      <p style="margin-top: 10px;"><strong>注意：</strong>即使应用关闭，这些任务仍然会显示在任务栏中。</p>
+      <div style="margin-top: 15px; padding: 10px; background: #fff; border-radius: 4px;">
+        <strong>⚠️ 如果看不到任务，请尝试：</strong>
+        <ul style="margin-top: 8px; margin-left: 20px; line-height: 1.8;">
+          <li>完全退出应用后重新启动</li>
+          <li>等待几秒钟让系统更新跳转列表</li>
+          <li>确保应用已固定在任务栏（可选）</li>
+          <li>检查控制台是否有错误信息</li>
+          <li>在开发环境中，可能需要打包后才能完全生效</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

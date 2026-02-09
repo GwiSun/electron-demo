@@ -1,0 +1,19 @@
+{
+  "name": "window-customization",
+  "version": "1.0.0",
+  "description": "Electron 自定义窗口示例",
+  "main": "main1.js",
+  "scripts": {
+    "start": "electron .",
+    "start:1": "electron main1.js",
+    "start:2": "electron main2.js",
+    "start:3": "electron main3.js",
+    "start:4": "electron main4.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^39.2.7"
+  }
+}

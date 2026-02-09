@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>任务栏自定义 - 缩略图工具栏示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .description {
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #4a90e2;
+      padding: 20px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+    }
+
+    .info-box h3 {
+      color: #004085;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .info-box p {
+      color: #004085;
+      line-height: 1.6;
+    }
+
+    .button-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .button-item {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      border: 2px solid #e9ecef;
+    }
+
+    .button-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .button-label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .log-container {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .log-container h3 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    #logArea {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 4px;
+      height: 200px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .log-entry {
+      margin-bottom: 8px;
+    }
+
+    .instruction {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 4px;
+      padding: 15px;
+      margin-top: 20px;
+      color: #856404;
+    }
+
+    .instruction h4 {
+      color: #856404;
+      margin-bottom: 8px;
+    }
+
+    .instruction ol {
+      margin-left: 20px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎛️ 缩略图工具栏示例</h1>
+    <div class="description">
+      <p>缩略图工具栏允许你在任务栏按钮的缩略图上添加按钮，用户可以在不激活窗口的情况下执行操作。</p>
+    </div>
+
+    <div class="info-box">
+      <h3>💡 什么是缩略图工具栏？</h3>
+      <p>当鼠标悬停在任务栏图标上时，会显示窗口的缩略图预览。缩略图工具栏是在这个预览上显示的按钮，最多支持 7 个按钮。</p>
+    </div>
+
+    <div class="button-list">
+      <div class="button-item">
+        <div class="button-icon">▶️</div>
+        <div class="button-label">播放</div>
+      </div>
+      <div class="button-item">
+        <div class="button-icon">⏸️</div>
+        <div class="button-label">暂停</div>
+      </div>
+      <div class="button-item">
+        <div class="button-icon">⏹️</div>
+        <div class="button-label">停止</div>
+      </div>
+    </div>
+
+    <div class="log-container">
+      <h3>📝 操作日志</h3>
+      <div id="logArea"></div>
+    </div>
+
+    <div class="instruction">
+      <h4>📝 如何查看缩略图工具栏？</h4>
+      <ol>
+        <li>将鼠标悬停在 Windows 任务栏的本应用图标上</li>
+        <li>会显示窗口的缩略图预览</li>
+        <li>在缩略图上方可以看到三个按钮（播放、暂停、停止）</li>
+        <li>点击这些按钮会触发相应的操作</li>
+      </ol>
+    </div>
+  </div>
+
+  <script src="renderer2.js"></script>
+</body>
+</html>

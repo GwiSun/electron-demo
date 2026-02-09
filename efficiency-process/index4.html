@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>效率进程 - 直接通信示例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .description {
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #4a90e2;
+      padding: 20px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+    }
+
+    .info-box h3 {
+      color: #004085;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .info-box p {
+      color: #004085;
+      line-height: 1.6;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .status-label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .status-value {
+      padding: 5px 15px;
+      border-radius: 4px;
+      font-weight: 600;
+      background: #dc3545;
+      color: white;
+    }
+
+    .status-value.ready {
+      background: #4CAF50;
+    }
+
+    .message-input {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .message-input input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      background: #4a90e2;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #357abd;
+    }
+
+    .log-area {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 4px;
+      height: 300px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+
+    .log-entry {
+      margin-bottom: 8px;
+      line-height: 1.6;
+      padding: 5px;
+      border-radius: 3px;
+    }
+
+    .log-entry.info {
+      background: rgba(52, 152, 219, 0.2);
+    }
+
+    .log-entry.success {
+      background: rgba(46, 204, 113, 0.2);
+    }
+
+    .log-entry.warning {
+      background: rgba(241, 196, 15, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ 效率进程 - 直接通信示例</h1>
+    <div class="description">
+      <p>本示例演示了如何使用 MessagePort 让渲染进程与效率进程直接通信，无需通过主进程转发。</p>
+    </div>
+
+    <div class="info-box">
+      <h3>💡 MessagePort 通信</h3>
+      <p>使用 MessagePort 可以在渲染进程和效率进程之间建立直接通信通道，消息不需要通过主进程转发，提高了通信效率。</p>
+    </div>
+
+    <div class="status-bar">
+      <span class="status-label">效率进程状态:</span>
+      <span class="status-value" id="statusText">启动中...</span>
+    </div>
+
+    <div class="message-input">
+      <input type="text" id="messageInput" placeholder="输入消息发送给效率进程..." autofocus>
+      <button class="btn" id="sendBtn">发送</button>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom: 15px; color: #333; font-size: 18px;">📝 通信日志</h3>
+      <div class="log-area" id="logArea"></div>
+    </div>
+  </div>
+
+  <script src="renderer4.js"></script>
+</body>
+</html>
