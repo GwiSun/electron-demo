@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+  <title>案例 2：禁用沙盒（sandbox: false）</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    h1 {
+      color: #0969da;
+      border-bottom: 2px solid #d0d7de;
+      padding-bottom: 8px;
+    }
+    .section {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .section h2 {
+      margin-top: 0;
+      color: #24292f;
+    }
+    .warning {
+      background: #fff4c5;
+      border: 1px solid #d4a72c;
+      border-radius: 6px;
+      padding: 16px;
+      margin: 16px 0;
+      color: #7c2d12;
+    }
+    .warning strong {
+      color: #b91c1c;
+    }
+    button {
+      padding: 10px 24px;
+      cursor: pointer;
+      background: #238636;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      margin: 4px 4px 4px 0;
+    }
+    button:hover {
+      background: #2ea043;
+    }
+    button.secondary {
+      background: #656d76;
+    }
+    button.secondary:hover {
+      background: #4c555d;
+    }
+    .hint {
+      color: #656d76;
+      font-size: 13px;
+      margin-top: 8px;
+      font-style: italic;
+    }
+    code {
+      background: #f6f8fa;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>案例 2：禁用沙盒（sandbox: false）</h1>
+  
+  <div class="warning" id="warning">
+    <strong>⚠️ 安全警告：</strong>禁用沙盒会带来安全风险，不推荐在生产环境使用。此案例仅用于演示和对比。
+  </div>
+
+  <div class="section">
+    <h2>📊 沙盒状态</h2>
+    <div id="status">加载中...</div>
+  </div>
+
+  <div class="section">
+    <h2>🔍 进程信息</h2>
+    <div id="processInfo">加载中...</div>
+  </div>
+
+  <div class="section">
+    <h2>🧪 测试</h2>
+    <p>即使禁用了沙盒，如果没有同时设置 <code>nodeIntegration: true</code>，渲染进程仍然无法直接使用 Node.js API。</p>
+    <button type="button" id="tryRequire" class="secondary">尝试直接使用 require()</button>
+    <p class="hint">
+      💡 提示：禁用沙盒不等于启用 Node.js 集成。要同时禁用沙盒并启用 Node.js 集成，需要设置 <code>sandbox: false</code> 和 <code>nodeIntegration: true</code>。
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>📝 说明</h2>
+    <ul>
+      <li>通过设置 <code>sandbox: false</code> 可以禁用单个窗口的沙盒</li>
+      <li>禁用沙盒后，渲染进程仍然没有 Node.js 环境（除非同时设置 <code>nodeIntegration: true</code>）</li>
+      <li>不推荐在生产环境禁用沙盒，这会带来安全风险</li>
+      <li>如果必须禁用沙盒，确保只加载可信内容</li>
+    </ul>
+  </div>
+
+  <script src="./renderer2.js"></script>
+</body>
+</html>
+

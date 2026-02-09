@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>拼写检查器示例 1 - 基础功能</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 16px;
+            margin: 20px 0;
+            resize: vertical;
+        }
+        .language-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+        }
+        .tip {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✏️ 拼写检查器示例 1 - 基础功能</h1>
+        <p>启用拼写检查器并设置语言</p>
+        
+        <div class="info">
+            <h3>说明：</h3>
+            <p>这个示例展示了如何启用拼写检查器并设置检查的语言。</p>
+            <p><strong>特点：</strong></p>
+            <ul>
+                <li>在 <code>webPreferences</code> 中启用 <code>spellcheck: true</code></li>
+                <li>使用 <code>setSpellCheckerLanguages()</code> 设置检查语言为美式英语</li>
+                <li>输入错误的单词会被红色波浪线标记</li>
+            </ul>
+        </div>
+
+        <div class="language-info">
+            <h3>当前检查语言：</h3>
+            <p><strong>美式英语 (en-US)</strong></p>
+            <p>拼写错误的单词会被自动标记出来。</p>
+        </div>
+
+        <div class="tip">
+            <h3>💡 试试看：</h3>
+            <p>在下面的文本框中输入一些英文单词，故意拼错一些，比如：</p>
+            <ul>
+                <li><code>helo</code> (应该是 hello)</li>
+                <li><code>wrld</code> (应该是 world)</li>
+                <li><code>teh</code> (应该是 the)</li>
+            </ul>
+            <p>拼写错误的单词会被红色波浪线标记出来！</p>
+        </div>
+
+        <label>
+            <strong>输入文本（试试拼错一些单词）：</strong>
+        </label>
+        <textarea placeholder="在这里输入英文文本，拼写错误的单词会被自动标记...&#10;&#10;例如：&#10;Helo, this is a test. I want to wrld peace. Teh weather is nice today."></textarea>
+        
+        <div class="info">
+            <h3>工作原理：</h3>
+            <p>Electron 使用 Chromium 内置的拼写检查器：</p>
+            <ul>
+                <li><strong>Windows/Linux：</strong>使用 Hunspell 字典</li>
+                <li><strong>macOS：</strong>使用系统原生的拼写检查器</li>
+            </ul>
+            <p>默认情况下，拼写检查器会自动检测操作系统区域设置的语言。</p>
+        </div>
+    </div>
+</body>
+</html>
+

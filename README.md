@@ -35,7 +35,7 @@ npm 10.9.2
 
 ### 13. recentdocuments  最近文件
 
-### 14. 待写
+### 14. spellchecker 拼写检查器教程
 
 ### 15. web-embeds Electron Web 嵌入示例
 
@@ -46,4 +46,6 @@ npm 10.9.2
 ### 18. efficiency-process 效率进程
 
 ### 19. ipc 进程间通信
+
+### 20. sandbox 进程沙盒化
 

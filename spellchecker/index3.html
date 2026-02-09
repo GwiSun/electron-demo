@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>拼写检查器示例 3 - 多语言支持</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #4facfe;
+            margin-bottom: 20px;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4facfe;
+        }
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid #4facfe;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 16px;
+            margin: 20px 0;
+            resize: vertical;
+        }
+        .language-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+        }
+        .language-tag {
+            display: inline-block;
+            background: #4facfe;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 14px;
+        }
+        .tip {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .example-text {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 拼写检查器示例 3 - 多语言支持</h1>
+        <p>同时检查多种语言的拼写</p>
+        
+        <div class="info">
+            <h3>说明：</h3>
+            <p>这个示例展示了如何同时检查多种语言的拼写。</p>
+            <p><strong>特点：</strong></p>
+            <ul>
+                <li>可以同时设置多种语言进行拼写检查</li>
+                <li>当前设置：美式英语 (en-US) 和法语 (fr)</li>
+                <li>系统会自动识别文本中的语言并进行检查</li>
+            </ul>
+        </div>
+
+        <div class="language-box">
+            <h3>当前启用的检查语言：</h3>
+            <span class="language-tag">🇺🇸 美式英语 (en-US)</span>
+            <span class="language-tag">🇫🇷 法语 (fr)</span>
+            <p style="margin-top: 15px;">系统会同时检查这两种语言的拼写。</p>
+        </div>
+
+        <div class="tip">
+            <h3>💡 试试看：</h3>
+            <p>在下面的文本框中输入英文和法文混合的文本：</p>
+            <div class="example-text">
+                <strong>英文示例（故意拼错）：</strong><br>
+                Helo, this is a wrld of peace. Teh weather is nice.<br><br>
+                <strong>法文示例（故意拼错）：</strong><br>
+                Bonjour, comment allez-vus? Je m'appelle Jean et je suis un étudiant.
+            </div>
+            <p>拼写错误的单词会被红色波浪线标记出来！</p>
+        </div>
+
+        <label>
+            <strong>输入文本（可以混合英文和法文）：</strong>
+        </label>
+        <textarea placeholder="在这里输入英文或法文文本，拼写错误的单词会被自动标记...&#10;&#10;英文示例：&#10;Helo, this is a wrld of peace. Teh weather is nice.&#10;&#10;法文示例：&#10;Bonjour, comment allez-vus? Je m'appelle Jean et je suis un étudiant."></textarea>
+        
+        <div class="info">
+            <h3>工作原理：</h3>
+            <p>使用 <code>setSpellCheckerLanguages(['en-US', 'fr'])</code> 可以同时设置多种语言：</p>
+            <ul>
+                <li>系统会同时检查所有设置的语言</li>
+                <li>可以设置任意数量的语言</li>
+                <li>使用 <code>availableSpellCheckerLanguages</code> 可以查看所有可用的语言</li>
+            </ul>
+            <p><strong>注意：</strong>在 macOS 上，由于使用系统原生拼写检查器，无法手动设置语言，系统会自动检测。</p>
+        </div>
+
+        <div class="info">
+            <h3>常见语言代码：</h3>
+            <ul>
+                <li><code>en-US</code> - 美式英语</li>
+                <li><code>en-GB</code> - 英式英语</li>
+                <li><code>fr</code> - 法语</li>
+                <li><code>de</code> - 德语</li>
+                <li><code>es</code> - 西班牙语</li>
+                <li><code>it</code> - 意大利语</li>
+                <li><code>pt</code> - 葡萄牙语</li>
+                <li><code>zh-CN</code> - 简体中文（如果支持）</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+
+
