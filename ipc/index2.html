@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+  <title>IPC 案例 2 - 双向</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; }
+    button { padding: 10px 24px; cursor: pointer; background: #238636; color: #fff; border: none; border-radius: 6px; }
+    button:hover { background: #2ea043; }
+    #filePath { margin-left: 8px; color: #0969da; word-break: break-all; }
+    .hint { color: #656d76; font-size: 14px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>案例 2：渲染进程 → 主进程（双向）</h1>
+  <p>点击按钮打开系统文件选择框，主进程返回选中路径。</p>
+  <button type="button" id="btn">打开文件</button>
+  路径：<strong id="filePath">（未选择）</strong>
+  <p class="hint">通道：dialog:openFile，用法：ipcRenderer.invoke + ipcMain.handle</p>
+  <script src="./renderer2.js"></script>
+</body>
+</html>

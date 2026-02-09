@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+  <title>IPC 案例 1 - 单向</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; }
+    input { width: 100%; max-width: 320px; padding: 8px 12px; margin-bottom: 16px; }
+    button { padding: 8px 20px; cursor: pointer; background: #238636; color: #fff; border: none; border-radius: 6px; }
+    button:hover { background: #2ea043; }
+    .hint { color: #656d76; font-size: 14px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>案例 1：渲染进程 → 主进程（单向）</h1>
+  <p>通过 IPC 把输入框内容设为窗口标题，只发不收。</p>
+  <label for="title">窗口标题：</label>
+  <input type="text" id="title" placeholder="输入新标题">
+  <button type="button" id="btn">设置标题</button>
+  <p class="hint">通道：set-title，用法：ipcRenderer.send + ipcMain.on</p>
+  <script src="./renderer1.js"></script>
+</body>
+</html>

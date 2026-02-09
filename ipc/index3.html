@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+  <title>IPC 案例 3 - 主进程到渲染进程</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; }
+    #counter { font-size: 24px; color: #0969da; }
+    .hint { color: #656d76; font-size: 14px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>案例 3：主进程 → 渲染进程</h1>
+  <p>通过菜单“+1 / -1”向渲染进程发消息，更新计数；渲染进程可把当前值发回主进程。</p>
+  <p>当前值：<strong id="counter">0</strong></p>
+  <p class="hint">通道：update-counter / counter-value，用法：webContents.send + ipcRenderer.on</p>
+  <script src="./renderer3.js"></script>
+</body>
+</html>
