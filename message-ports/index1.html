@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Message Ports 案例 1 - 基础</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; }
+    button { padding: 8px 20px; cursor: pointer; background: #238636; color: #fff; border: none; border-radius: 6px; margin-right: 8px; }
+    button:hover { background: #2ea043; }
+    #log { margin-top: 16px; padding: 12px; background: #f6f8fa; border-radius: 6px; font-family: monospace; font-size: 13px; white-space: pre-wrap; }
+    .hint { color: #656d76; font-size: 14px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>案例 1：渲染进程把 Port 发给主进程</h1>
+  <p>渲染进程创建 MessageChannel，把 port1 通过 IPC 发给主进程，主进程用 MessagePortMain 收消息并回复。</p>
+  <button id="send">发一条消息给主进程</button>
+  <div id="log"></div>
+  <p class="hint">只有 postMessage 能传输 MessagePort；主进程用 port.on('message')、port.start()。</p>
+  <script src="./renderer1.js"></script>
+</body>
+</html>

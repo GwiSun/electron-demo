@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Message Ports 案例 3 - Worker</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; }
+    button { padding: 8px 20px; cursor: pointer; background: #238636; color: #fff; border: none; border-radius: 6px; margin-right: 8px; }
+    input { width: 80px; padding: 8px; margin-right: 8px; }
+    #log { margin-top: 16px; padding: 12px; background: #f6f8fa; border-radius: 6px; font-family: monospace; font-size: 13px; white-space: pre-wrap; }
+    .hint { color: #656d76; font-size: 14px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>案例 3：主窗口与 Worker 窗口直连</h1>
+  <p>Worker 是隐藏窗口，主窗口通过主进程拿到与 Worker 的 MessagePort，直接通信（主进程不转发内容）。</p>
+  <input type="number" id="num" value="21">
+  <button id="send">发给 Worker 计算 (×2)</button>
+  <div id="log"></div>
+  <p class="hint">主进程只负责建立 channel 并分发 port，不参与后续消息内容。</p>
+  <script src="./renderer3.js"></script>
+</body>
+</html>

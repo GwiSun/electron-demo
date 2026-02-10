@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+  <title>Message Ports 案例 4 - 回复流</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; }
+    button { padding: 8px 20px; cursor: pointer; background: #238636; color: #fff; border: none; border-radius: 6px; margin-right: 8px; }
+    input { width: 60px; padding: 8px; margin-right: 8px; }
+    #log { margin-top: 16px; padding: 12px; background: #f6f8fa; border-radius: 6px; font-family: monospace; font-size: 13px; white-space: pre-wrap; }
+    .hint { color: #656d76; font-size: 14px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>案例 4：回复流</h1>
+  <p>一次请求，主进程通过 port 连续发送多条数据后 close，实现“流式”回复。</p>
+  <label>数值</label><input type="number" id="element" value="42">
+  <label>条数</label><input type="number" id="count" value="10">
+  <button id="btn">请求流</button>
+  <div id="log"></div>
+  <p class="hint">通道：give-me-a-stream；主进程 for 循环 postMessage 后 replyPort.close()。</p>
+  <script src="./renderer4.js"></script>
+</body>
+</html>
