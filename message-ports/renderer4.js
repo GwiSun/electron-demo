@@ -12,13 +12,10 @@ btn.addEventListener('click', () => {
   const count = Number(countInput.value) || 10
   logEl.textContent = ''
 
-  const { port1, port2 } = new MessageChannel()
-  port1.onmessage = (e) => {
-    log('收到: ' + e.data)
-  }
-  port1.onclose = () => {
-    log('流结束')
-  }
-  window.electronAPI.sendStreamPort('give-me-a-stream', { element, count }, port2)
+  window.electronAPI.requestStream(
+    { element, count },
+    (data) => log('收到: ' + data),
+    () => log('流结束')
+  )
   log('已发送请求，等待主进程流式回复...')
 })
