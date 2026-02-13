@@ -140,7 +140,7 @@ Electron 应用至少有两个「角色」：**主进程**（负责创建窗口�
 
 以上所有示例的**完整代码、运行命令和说明**都在下面这个仓库里，每个案例独立可运行，按目录即可找到对应 readme 和代码。
 
-**仓库地址：** [请替换为你的仓库链接，例如 https://github.com/你的用户名/electron-demo]
+**仓库地址：** [https://gitee.com/sharetoyouclub/electron-demo]
 
 克隆后，进入任意目录执行 `npm install`，再按该目录 readme 的脚本运行即可。MIT 许可，欢迎 Star、Fork，或提 Issue / PR。
 
