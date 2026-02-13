@@ -42,7 +42,7 @@ Menu.setApplicationMenu(menu)
 **快捷键：** `CommandOrControl+Alt+R` (macOS: ⌘⌥R, Windows/Linux: Ctrl+Alt+R)
 
 **使用方法：**
-1. 运行：修改 `package.json` 中的 `"main": "main1.js"`
+1. 运行：`npm run start:1`（或 `npm start`）
 2. 点击菜单栏 "Custom Menu" → "Open a Dialog"
 3. 或直接按快捷键 `CommandOrControl+Alt+R`
 
@@ -80,7 +80,7 @@ app.on('will-quit', () => {
 **快捷键：** `CommandOrControl+Alt+R` (macOS: ⌘⌥R, Windows/Linux: Ctrl+Alt+R)
 
 **使用方法：**
-1. 运行：修改 `package.json` 中的 `"main": "main2.js"`
+1. 运行：`npm run start:2`
 2. 按快捷键 `CommandOrControl+Alt+R`（即使应用在后台也能触发）
 3. 切换到其他应用测试，快捷键仍然有效
 
@@ -132,7 +132,7 @@ window.addEventListener('keyup', (event) => {
 **快捷键：** `Control+I`（主进程拦截）或任意按键（渲染进程监听）
 
 **使用方法：**
-1. 运行：修改 `package.json` 中的 `"main": "main3.js"`
+1. 运行：`npm run start:3`
 2. 在窗口中按任意键，会显示最后按下的键
 3. 按 `Control+I` 会被主进程拦截并阻止默认行为
 
@@ -148,17 +148,15 @@ window.addEventListener('keyup', (event) => {
 
 ### 运行指定案例
 
-1. **修改 package.json**
-   ```json
-   {
-     "main": "main1.js"  // 改为 main1.js、main2.js 或 main3.js
-   }
-   ```
+每个案例有独立启动脚本，无需修改 `package.json`：
 
-2. **启动应用**
-   ```bash
-   npm start
-   ```
+| 案例 | 命令 | 说明 |
+|------|------|------|
+| 案例 1 局部快捷键 | `npm run start:1` | 菜单快捷键 |
+| 案例 2 全局快捷键 | `npm run start:2` | 系统级热键 |
+| 案例 3 窗口内快捷键 | `npm run start:3` | 自定义按键处理 |
+
+默认 `npm start` 启动案例 1。
 
 ### 文件结构
 

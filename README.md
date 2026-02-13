@@ -43,64 +43,64 @@ npm run start:2
 
 ## 案例目录
 
-以下案例均带链接，点击目录名可进入对应文件夹；进入后查看 `readme.md` 获取说明与命令。
+以下案例均带链接，点击目录名可**直达该案例的 readme**（无 readme 的则进入目录）。
 
 ### 入门
 
 | 序号 | 目录 | 说明 |
 |------|------|------|
-| 1 | [tutorial-first-app](./tutorial-first-app) | Electron 第一个应用示例（主进程、渲染进程、preload、IPC 入门） |
+| 1 | [tutorial-first-app](./tutorial-first-app/readme.md) | Electron 第一个应用示例（主进程、渲染进程、preload、IPC 入门） |
 
 ### 窗口与 UI
 
 | 序号 | 目录 | 说明 |
 |------|------|------|
-| 2 | [darkmode](./darkmode) | 黑暗模式 / 主题切换（nativeTheme、prefers-color-scheme） |
-| 3 | [windows-taskbar](./windows-taskbar) | Windows 任务栏自定义（JumpList、缩略图工具栏、叠加图标、闪烁） |
-| 4 | [window-customization](./window-customization) | 自定义窗口（无边框、自定义标题栏、拖拽区域） |
-| 5 | [progressbar](./progressbar) | 进度条（任务栏/Dock 进度显示） |
+| 2 | [darkmode](./darkmode/readme.md) | 黑暗模式 / 主题切换（nativeTheme、prefers-color-scheme） |
+| 3 | [windows-taskbar](./windows-taskbar/readme.md) | Windows 任务栏自定义（JumpList、缩略图工具栏、叠加图标、闪烁） |
+| 4 | [window-customization](./window-customization/readme.md) | 自定义窗口（无边框、自定义标题栏、拖拽区域） |
+| 5 | [progressbar](./progressbar/readme.md) | 进度条（任务栏/Dock 进度显示） |
 
 ### 进程与通信
 
 | 序号 | 目录 | 说明 |
 |------|------|------|
-| 6 | [ipc](./ipc) | 进程间通信（渲染↔主进程 单向/双向、主→渲染） |
-| 7 | [message-ports](./message-ports) | 消息端口（MessageChannel、渲染直连、流式回复） |
-| 8 | [efficiency-process](./efficiency-process) | 效率进程（Utility Process：CPU 密集型、崩溃隔离、MessagePort 直连） |
-| 9 | [multithreading](./multithreading) | 多线程（Web Workers、耗时计算不卡界面） |
-| 10 | [sandbox](./sandbox) | 进程沙盒化（渲染进程默认沙盒、安全配置） |
+| 6 | [ipc](./ipc/readme.md) | 进程间通信（渲染↔主进程 单向/双向、主→渲染） |
+| 7 | [message-ports](./message-ports/readme.md) | 消息端口（MessageChannel、渲染直连、流式回复） |
+| 8 | [efficiency-process](./efficiency-process/readme.md) | 效率进程（Utility Process：CPU 密集型、崩溃隔离、MessagePort 直连） |
+| 9 | [multithreading](./multithreading/readme.md) | 多线程（Web Workers、耗时计算不卡界面） |
+| 10 | [sandbox](./sandbox/readme.md) | 进程沙盒化（渲染进程默认沙盒、安全配置） |
 
 ### 系统与原生能力
 
 | 序号 | 目录 | 说明 |
 |------|------|------|
-| 11 | [menus](./menus) | 菜单（应用菜单、上下文菜单、托盘菜单） |
-| 12 | [keyboardshortcut](./keyboardshortcut) | 键盘快捷键（局部、全局、窗口内） |
-| 13 | [notificationsDemo](./notificationsDemo) | 系统通知（主进程/渲染进程通知） |
-| 14 | [bluetooth](./bluetooth) | 设备访问（如蓝牙） |
-| 15 | [deeplinks](./deeplinks) | 深度链接（自定义协议、从外部链接唤起应用） |
+| 11 | [menus](./menus/readme.md) | 菜单（应用菜单、上下文菜单、托盘菜单） |
+| 12 | [keyboardshortcut](./keyboardshortcut/readme.md) | 键盘快捷键（局部、全局、窗口内） |
+| 13 | [notificationsDemo](./notificationsDemo/readme.md) | 系统通知（主进程/渲染进程通知） |
+| 14 | [bluetooth](./bluetooth/README.md) | 设备访问（如蓝牙） |
+| 15 | [deeplinks](./deeplinks/readme.md) | 深度链接（自定义协议、从外部链接唤起应用） |
 
 ### 文件与文档
 
 | 序号 | 目录 | 说明 |
 |------|------|------|
-| 16 | [draganddrop](./draganddrop) | 文件拖拽（原生拖出到桌面/资源管理器） |
-| 17 | [recentdocuments](./recentdocuments) | 最近文件（系统最近文档列表） |
+| 16 | [draganddrop](./draganddrop/readme.md) | 文件拖拽（原生拖出到桌面/资源管理器） |
+| 17 | [recentdocuments](./recentdocuments/readme.md) | 最近文件（系统最近文档列表） |
 
 ### Web 与导航
 
 | 序号 | 目录 | 说明 |
 |------|------|------|
-| 18 | [web-embeds](./web-embeds) | Web 嵌入（iframe、webview、WebContentsView） |
-| 19 | [navigationHistory](./navigationHistory) | 导航历史（前进/后退、goBack/goForward） |
-| 20 | [onlineofflineevents](./onlineofflineevents) | 在线/离线事件探测 |
+| 18 | [web-embeds](./web-embeds/readme.md) | Web 嵌入（iframe、webview、WebContentsView） |
+| 19 | [navigationHistory](./navigationHistory/readme.md) | 导航历史（前进/后退、goBack/goForward） |
+| 20 | [onlineofflineevents](./onlineofflineevents/readme.md) | 在线/离线事件探测 |
 
 ### 其他
 
 | 序号 | 目录 | 说明 |
 |------|------|------|
-| 21 | [offscreenrendering](./offscreenrendering) | 离屏渲染 |
-| 22 | [spellchecker](./spellchecker) | 拼写检查器 |
+| 21 | [offscreenrendering](./offscreenrendering/readme.md) | 离屏渲染 |
+| 22 | [spellchecker](./spellchecker/readme.md) | 拼写检查器 |
 
 ### 学习与面试
 

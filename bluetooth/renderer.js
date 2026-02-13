@@ -18,12 +18,16 @@ async function testIt() {
     console.log('成功连接到设备:', device.name, device.id);
     deviceNameElement.innerHTML = device.name || `ID: ${device.id}`;
   } catch (error) {
-    // 处理用户取消或其他错误
+    const isUserCancel = error.name === 'NotFoundError' && /cancelled|canceled/i.test(error.message);
+    if (isUserCancel) {
+      console.log('用户已取消选择蓝牙设备');
+      deviceNameElement.innerHTML = '已取消选择设备';
+      return;
+    }
     console.log('蓝牙扫描错误:', error.name, error.message);
-    
+
     if (error.name === 'NotFoundError') {
-      // NotFoundError 是正常情况（用户取消或未找到设备），不是真正的错误
-      deviceNameElement.innerHTML = 
+      deviceNameElement.innerHTML =
         '未找到蓝牙设备<br>' +
         '可能的原因：<br>' +
         '1. 手机蓝牙未开启或未设置为"可被发现"模式<br>' +
